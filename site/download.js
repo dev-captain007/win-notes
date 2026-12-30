@@ -26,7 +26,7 @@ const visitor = /Android/i.test(ua)
           ? 'linux'
           : null
 
-const size = (bytes) => `${Math.max(1, Math.round(bytes / 1e6))} MB`
+const size = (bytes) => `${Math.max(1, Math.round(bytes / 1e6))}\u00a0MB`
 const date = (iso) => new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })
 const findAsset = (release, suffix) => release.assets.find((a) => a.name.endsWith(suffix))
 
@@ -47,7 +47,7 @@ function showLatest(release) {
   }
   const primary = document.getElementById('primary')
   if (visitor === 'ios') {
-    primary.textContent = 'Not available for iPhone yet'
+    primary.textContent = 'Not on iPhone or iPad yet'
     primary.removeAttribute('href')
     return
   }
@@ -71,6 +71,8 @@ function showVersions(releases) {
     }
   }
 }
+
+document.querySelector(`[data-platform="${visitor}"]`)?.classList.add('yours')
 
 // Drafts and pre-releases are left out: a draft is still being checked, and the API only lists drafts to the owner.
 fetch(`https://api.github.com/repos/${REPO}/releases?per_page=30`)
