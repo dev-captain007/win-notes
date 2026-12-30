@@ -4,7 +4,7 @@ import { mkdir, writeFile } from 'fs/promises'
 import { basename, join } from 'path'
 import { Updates, type Release, type UpdateState } from './updates'
 
-const RELEASES_API = 'https://api.github.com/repos/zain-curricular/win-notes/releases/latest'
+const RELEASES_API = 'https://api.github.com/repos/dev-captain007/win-notes/releases/latest'
 const SIX_HOURS = 6 * 60 * 60 * 1000
 
 // Testing aid: NOTES_UPDATE_FEED points at a local feed (release.json, the files, latest.yml) so updates can be tested

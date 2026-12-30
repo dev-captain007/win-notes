@@ -1,6 +1,6 @@
 // The links in index.html already point at the latest release page; this upgrades them to the files themselves and
 // lists every published version. Release text comes from the GitHub API, so it is only ever set as textContent.
-const REPO = 'zain-curricular/win-notes'
+const REPO = 'dev-captain007/win-notes'
 const names = { win: 'Windows', mac: 'Mac', linux: 'Linux', android: 'Android', ios: 'iPhone' }
 // One file per platform for the big button; Linux offers the .deb, which also handles sign-in links.
 const primaryAsset = { win: '.exe', mac: '.dmg', linux: '.deb', android: '.apk' }

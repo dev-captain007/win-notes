@@ -1,4 +1,4 @@
-export const RELEASES_API = 'https://api.github.com/repos/zain-curricular/win-notes/releases/latest'
+export const RELEASES_API = 'https://api.github.com/repos/dev-captain007/win-notes/releases/latest'
 
 // Mirrors isNewer in src/main/version.ts: a pre-release tag such as 0.3.0-beta never counts as later.
 export function isNewer(latest: string, current: string): boolean {
