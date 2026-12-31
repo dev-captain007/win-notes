@@ -5,248 +5,502 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Notes — Download</title>
     <meta name="description" content="Download Notes for Windows, Mac, Linux and Android." />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self';style-src 'unsafe-inline'; img-src 'self'; connect-src https://api.github.com" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; connect-src https://api.github.com" />
+    <meta name="theme-color" content="#ffcf33" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#e3b34c" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="icon.png" />
     <style>
       :root {
-        --bg: #f5f5f7;
-        --card: #ffffff;
-        --text: #1d1d1f;
-        --text-2: #6e6e73;
-        --sep: rgba(0, 0, 0, 0.1);
-        --accent: #e0a800;
-        --accent-text: #1d1d1f;
-        --note: #fff7d6;
         color-scheme: light dark;
+        --pad: #ffcf33;
+        --pad-ink: #1c1c1e;
+        --pad-ink-2: #4a3d0c;
+        --paper: #ffffff;
+        --text: #1c1c1e;
+        --text-2: #5f5f65;
+        --rule: #dedee3;
+        --mark: #fff1c2;
+        --hole: #b3b3b8;
+        --shadow: 0 30px 60px -20px rgba(74, 52, 0, 0.45), 0 4px 14px rgba(74, 52, 0, 0.16);
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #161617;
-          --card: #232325;
-          --text: #f5f5f7;
-          --text-2: #a1a1a6;
-          --sep: rgba(255, 255, 255, 0.12);
-          --note: #3a3216;
+          --pad: #e3b34c;
+          --pad-ink-2: #3f3108;
+          --paper: #1c1c1e;
+          --text: #ececee;
+          --text-2: #a9a9af;
+          --rule: #3a3a3e;
+          --mark: #3a3018;
+          --hole: #5f5f65;
+          --shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7), 0 4px 14px rgba(0, 0, 0, 0.3);
         }
       }
       * {
         box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
       }
       body {
         margin: 0;
-        background: var(--bg);
+        background: var(--paper);
         color: var(--text);
-        font: 15px/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+        font: 17px/1.55 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+        overflow-x: clip;
       }
-      main {
-        max-width: 820px;
+      .wrap {
+        max-width: 1160px;
         margin: 0 auto;
-        padding: 56px 16px 64px;
+        padding-left: max(20px, 4vw, env(safe-area-inset-left, 0px));
+        padding-right: max(20px, 4vw, env(safe-area-inset-right, 0px));
       }
-      header {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-      }
-      header img {
-        width: 64px;
-        height: 64px;
-        border-radius: 14px;
-      }
-      h1 {
+      h1,
+      h2,
+      h3 {
         margin: 0;
-        font-size: 32px;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
       }
       h2 {
+        font-size: clamp(28px, 4vw, 40px);
+      }
+      h3 {
+        font-size: 20px;
+        letter-spacing: -0.01em;
+      }
+      p {
+        margin: 0;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 3px;
+      }
+      a:focus-visible {
+        outline: 3px solid currentColor;
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+      code {
+        font: 0.88em ui-monospace, 'SF Mono', Menlo, 'Cascadia Mono', Consolas, monospace;
+        overflow-wrap: anywhere;
+      }
+
+      .hero {
+        background: linear-gradient(var(--pad) 0 0) top / 100% calc(100% - clamp(90px, 17vw, 260px)) no-repeat;
+        color: var(--pad-ink);
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 4px 24px;
+        padding-block: 14px;
+      }
+      nav a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        font-size: 16px;
+        text-decoration: none;
+      }
+      nav a:hover {
+        text-decoration: underline;
+      }
+      .brand {
+        gap: 10px;
+        margin-right: auto;
         font-size: 19px;
-        margin: 40px 0 12px;
+        font-weight: 700;
+      }
+      .brand img {
+        width: 38px;
+        height: 38px;
+      }
+      .intro {
+        padding-block: clamp(28px, 5vw, 64px) clamp(32px, 4vw, 52px);
+        text-align: center;
+      }
+      h1 {
+        max-width: 15em;
+        margin-inline: auto;
+        font-size: clamp(36px, 6vw, 64px);
+        line-height: 1.04;
+        letter-spacing: -0.03em;
       }
       .lead {
-        margin: 4px 0 0;
-        color: var(--text-2);
-      }
-      .primary {
-        margin: 32px 0 8px;
+        max-width: 35em;
+        margin: 18px auto 28px;
+        color: var(--pad-ink-2);
+        font-size: clamp(17px, 1.8vw, 20px);
+        text-wrap: pretty;
       }
       .button {
-        display: inline-block;
-        padding: 12px 22px;
-        border-radius: 10px;
-        background: var(--accent);
-        color: var(--accent-text);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 54px;
+        padding: 12px 30px;
+        border-radius: 14px;
+        background: #1c1c1e;
+        color: #ffffff;
+        font-size: 18px;
         font-weight: 600;
         text-decoration: none;
       }
-      .meta,
-      .platform p {
-        color: var(--text-2);
-        font-size: 13px;
+      .button:not([href]) {
+        border: 2px solid var(--pad-ink);
+        background: none;
+        color: var(--pad-ink);
       }
+      .button[href]:hover {
+        background: #38383c;
+      }
+      .meta {
+        margin-top: 12px;
+        color: var(--pad-ink-2);
+        font-size: 15px;
+      }
+      .shot {
+        display: block;
+      }
+      .shot img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: clamp(10px, 1.4vw, 16px);
+        box-shadow: var(--shadow);
+      }
+
+      /* The torn edge under the yellow, as on the app's icon. */
+      .holes {
+        height: 10px;
+        margin-top: clamp(40px, 6vw, 72px);
+        background: radial-gradient(circle, var(--hole) 0 4px, transparent 4.6px) center / 34px 10px repeat-x;
+      }
+      section {
+        padding-block: clamp(44px, 6vw, 84px);
+      }
+      section + section {
+        border-top: 1px solid var(--rule);
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+        gap: 0 clamp(28px, 4vw, 56px);
+        margin: clamp(22px, 3vw, 36px) 0 0;
+      }
+      .features div {
+        padding-block: 22px;
+        border-top: 1px solid var(--rule);
+      }
+      .features dt {
+        font-size: 20px;
+        font-weight: 650;
+        letter-spacing: -0.01em;
+      }
+      .features dd {
+        margin: 6px 0 0;
+        color: var(--text-2);
+      }
+
       .platforms {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-        gap: 12px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: clamp(22px, 3vw, 36px);
       }
       .platform {
-        padding: 18px;
-        border: 1px solid var(--sep);
+        padding: clamp(20px, 2.4vw, 30px);
+        border: 1px solid var(--rule);
+        border-radius: 18px;
+      }
+      .platform.yours {
+        order: -1;
+        grid-column: 1 / -1;
+        border-color: transparent;
+        background: var(--mark);
+      }
+      .platform.wide {
+        grid-column: 1 / -1;
+      }
+      .platforms:has(.yours:not(.wide)) .wide {
+        grid-column: auto;
+      }
+      .files {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .files a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 46px;
+        padding: 8px 18px;
         border-radius: 12px;
-        background: var(--card);
-        min-width: 0;
-      }
-      .platform h3 {
-        margin: 0 0 6px;
-        font-size: 17px;
-      }
-      .platform a {
-        display: block;
-        color: inherit;
+        background: var(--pad);
+        color: var(--pad-ink);
+        font-size: 16px;
         font-weight: 600;
-        overflow-wrap: anywhere;
+        line-height: 1.3;
+        text-decoration: none;
       }
-      .platform ol {
-        margin: 10px 0 0;
-        padding-left: 18px;
-        color: var(--text-2);
-        font-size: 13px;
+      .files a:hover {
+        text-decoration: underline;
       }
+      .platform ol,
       .platform p {
-        margin: 8px 0 0;
+        margin: 16px 0 0;
+        color: var(--text-2);
+        font-size: 16px;
       }
-      code {
-        font-size: 12px;
-        overflow-wrap: anywhere;
+      ol {
+        padding-left: 22px;
       }
-      .callout {
-        margin-top: 12px;
-        padding: 14px 16px;
-        border-radius: 12px;
-        background: var(--note);
-        font-size: 14px;
+      li + li {
+        margin-top: 6px;
       }
-      .callout ol {
-        margin: 6px 0 0;
-        padding-left: 20px;
+      .platform b,
+      .aside b {
+        color: var(--text);
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+        gap: 20px clamp(28px, 5vw, 72px);
+      }
+      .aside {
+        color: var(--text-2);
+      }
+      .aside ol {
+        margin: 14px 0 0;
       }
       .versions {
         width: 100%;
         border-collapse: collapse;
-        font-size: 14px;
+        font-size: 16px;
       }
       .versions th,
       .versions td {
+        padding: 12px 16px 12px 0;
+        border-bottom: 1px solid var(--rule);
         text-align: left;
-        padding: 8px 6px;
-        border-top: 1px solid var(--sep);
         vertical-align: top;
       }
-      .versions a {
-        color: inherit;
-        margin-right: 10px;
+      .versions th {
+        padding-top: 0;
+        color: var(--text-2);
+        font-size: 15px;
+        font-weight: 500;
+      }
+      .versions td:nth-child(2) {
         white-space: nowrap;
       }
-      .table-scroll {
-        overflow-x: auto;
+      .versions td:first-child {
+        font-weight: 650;
+      }
+      .versions a {
+        display: inline-block;
+        margin-right: 14px;
+        padding-block: 3px;
+        white-space: nowrap;
       }
       footer {
-        margin-top: 40px;
+        padding-block: 28px 40px;
+        border-top: 1px solid var(--rule);
         color: var(--text-2);
-        font-size: 13px;
+        font-size: 15px;
       }
-      footer a,
-      .callout a,
-      .meta a {
-        color: inherit;
+
+      @media (max-width: 760px) {
+        .platforms,
+        .split {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      @media (max-width: 600px) {
+        nav {
+          gap: 4px clamp(10px, 4.6vw, 18px);
+        }
+        nav a {
+          flex: none;
+          font-size: clamp(14px, 4.4vw, 16px);
+        }
+        .brand {
+          gap: 8px;
+          font-size: 18px;
+        }
+        .hide-small {
+          display: none;
+        }
+        #primary,
+        .files a {
+          width: 100%;
+        }
+        .files a {
+          justify-content: center;
+          padding-inline: 10px;
+          overflow-wrap: anywhere;
+          text-align: center;
+        }
+        .versions thead {
+          display: none;
+        }
+        .versions tr {
+          display: grid;
+          grid-template-columns: auto minmax(0, 1fr);
+          align-items: baseline;
+          gap: 2px 14px;
+          padding-block: 14px;
+          border-bottom: 1px solid var(--rule);
+        }
+        .versions td {
+          padding: 0;
+          border: 0;
+        }
+        .versions td:nth-child(2) {
+          color: var(--text-2);
+        }
+        .versions td:nth-child(3),
+        .versions td[colspan] {
+          grid-column: 1 / -1;
+        }
+        .versions a {
+          padding-block: 9px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
       }
     </style>
   </head>
   <body>
-    <main>
-      <header>
-        <img src="icon.png" alt="" />
-        <div>
-          <h1>Notes</h1>
-          <p class="lead">Notes in the style of macOS, for Windows, Mac, Linux and Android, synced through your account.</p>
-        </div>
-      </header>
-
-      <div class="primary">
-        <a class="button" id="primary" href="https://github.com/zain-curricular/win-notes/releases/latest">Download</a>
+    <header class="hero">
+      <nav class="wrap" aria-label="Main">
+        <a class="brand" href="#top"><img src="icon.png" alt="" width="38" height="38" />Notes</a>
+        <a class="hide-small" href="#features">Features</a>
+        <a href="#download">Download</a>
+        <a class="hide-small" href="#versions-title">Versions</a>
+        <a href="https://github.com/dev-captain007/win-notes">GitHub</a>
+      </nav>
+      <div class="wrap intro" id="top">
+        <h1>Notes for Windows, Mac, Linux and Android</h1>
+        <p class="lead">Folders, checklists and tables in the simple style of macOS Notes. Sign in and your notes stay in step on every device, or use it without an account.</p>
+        <a class="button" id="primary" href="#download">Download</a>
+        <p class="meta" id="version">Latest release on GitHub</p>
       </div>
-      <div class="meta" id="version">Latest release on GitHub</div>
+      <div class="wrap">
+        <picture class="shot">
+          <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="note-dark.webp" width="960" height="1000" />
+          <source media="(max-width: 600px)" srcset="note-light.webp" width="960" height="1000" />
+          <source media="(prefers-color-scheme: dark)" srcset="app-dark.webp" />
+          <img src="app-light.webp" width="2360" height="1440" alt="The Notes app with a sample note open: a packing checklist with two items ticked, and a small table for the weekend plan." />
+        </picture>
+      </div>
+      <div class="wrap"><div class="holes"></div></div>
+    </header>
 
-      <h2>Every platform</h2>
-      <section class="platforms">
-        <div class="platform" data-platform="win">
-          <h3>Windows 10 and 11</h3>
-          <a data-asset=".exe" href="https://github.com/zain-curricular/win-notes/releases/latest">Installer (.exe)</a>
-          <ol>
-            <li>Open the downloaded file.</li>
-            <li>If Windows says it protected your PC, choose <b>More info → Run anyway</b>. The app is not code-signed yet.</li>
-          </ol>
-        </div>
-        <div class="platform" data-platform="mac">
-          <h3>Mac</h3>
-          <a data-asset=".dmg" href="https://github.com/zain-curricular/win-notes/releases/latest">Disk image (.dmg), Intel and Apple silicon</a>
-          <ol>
-            <li>Open the .dmg and drag Notes into Applications.</li>
-            <li>On first launch, if macOS refuses to open it, go to <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>. The app is not notarised yet.</li>
-          </ol>
-        </div>
-        <div class="platform" data-platform="linux">
-          <h3>Linux (x64)</h3>
-          <a data-asset=".deb" href="https://github.com/zain-curricular/win-notes/releases/latest">Ubuntu, Debian, Mint (.deb)</a>
-          <a data-asset=".AppImage" href="https://github.com/zain-curricular/win-notes/releases/latest">Any distribution (.AppImage)</a>
-          <ol>
-            <li><b>.deb:</b> <code>sudo apt install ./win-notes_*_amd64.deb</code>, then open Notes from your apps.</li>
-            <li><b>.AppImage:</b> <code>chmod +x Notes-*.AppImage</code>, then run it. Sign-in links from emails open the app only from the .deb.</li>
-          </ol>
-        </div>
-        <div class="platform" data-platform="android">
-          <h3>Android 7 and later</h3>
-          <a data-asset=".apk" href="https://github.com/zain-curricular/win-notes/releases/latest">App (.apk)</a>
-          <ol>
-            <li>Open the downloaded file on the phone.</li>
-            <li>Allow your browser or file manager to <b>install unknown apps</b> when Android asks.</li>
-          </ol>
-        </div>
-        <div class="platform" data-platform="ios">
-          <h3>iPhone and iPad</h3>
-          <p>Not available yet. Apple only allows installing apps through the App Store or TestFlight, which need an Apple developer account that Notes does not have yet.</p>
+    <main class="wrap">
+      <section id="features">
+        <h2>Small app, everything you reach for</h2>
+        <dl class="features">
+          <div><dt>In step everywhere</dt><dd>An edit on one device shows up on your others in about half a second.</dd></div>
+          <div><dt>Works offline</dt><dd>Changes are saved on the device and upload when you reconnect.</dd></div>
+          <div><dt>More than plain text</dt><dd>Headings, checklists, tables, quotes and five highlight colours.</dd></div>
+          <div><dt>Paste keeps its shape</dt><dd>Rich text, Markdown and tables arrive as real lists and tables.</dd></div>
+          <div><dt>Made for the keyboard</dt><dd>On a computer, copy whole lines, edit several words at once and change any shortcut.</dd></div>
+          <div><dt>Hard to lose a note</dt><dd>Pin what matters. Deleted notes wait 30 days before they go.</dd></div>
+        </dl>
+      </section>
+
+      <section id="download">
+        <h2>Download</h2>
+        <div class="platforms">
+          <div class="platform" data-platform="win">
+            <h3>Windows 10 and 11</h3>
+            <div class="files"><a data-asset=".exe" href="https://github.com/dev-captain007/win-notes/releases/latest">Installer (.exe)</a></div>
+            <ol>
+              <li>Open the downloaded file.</li>
+              <li>If Windows says it protected your PC, choose <b>More info → Run anyway</b>. The app is not code-signed yet.</li>
+            </ol>
+          </div>
+          <div class="platform" data-platform="mac">
+            <h3>Mac, Intel and Apple silicon</h3>
+            <div class="files"><a data-asset=".dmg" href="https://github.com/dev-captain007/win-notes/releases/latest">Disk image (.dmg)</a></div>
+            <ol>
+              <li>Open the .dmg and drag Notes into Applications.</li>
+              <li>If macOS refuses to open it, go to <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>. The app is not notarised yet.</li>
+            </ol>
+          </div>
+          <div class="platform" data-platform="linux">
+            <h3>Linux (x64)</h3>
+            <div class="files">
+              <a data-asset=".deb" href="https://github.com/dev-captain007/win-notes/releases/latest">Ubuntu, Debian, Mint (.deb)</a>
+              <a data-asset=".AppImage" href="https://github.com/dev-captain007/win-notes/releases/latest">Any distribution (.AppImage)</a>
+            </div>
+            <ol>
+              <li><b>.deb:</b> <code>sudo apt install ./win-notes_*_amd64.deb</code>, then open Notes from your apps.</li>
+              <li><b>.AppImage:</b> <code>chmod +x Notes-*.AppImage</code>, then run it. Sign-in links from emails open the app only from the .deb.</li>
+            </ol>
+          </div>
+          <div class="platform" data-platform="android">
+            <h3>Android 7 and later</h3>
+            <div class="files"><a data-asset=".apk" href="https://github.com/dev-captain007/win-notes/releases/latest">App (.apk)</a></div>
+            <ol>
+              <li>Open the downloaded file on the phone.</li>
+              <li>Allow your browser or file manager to <b>install unknown apps</b> when Android asks.</li>
+            </ol>
+          </div>
+          <div class="platform wide" data-platform="ios">
+            <h3>iPhone and iPad</h3>
+            <p>Not available yet. Apple only allows installing apps through the App Store or TestFlight, which need an Apple developer account that Notes does not have yet.</p>
+          </div>
         </div>
       </section>
 
-      <div class="callout">
-        <b>Had the Android app before version 0.3.0?</b> The new app has a new name and installs next to the old one, so nothing is lost:
-        <ol>
-          <li>In the old app, sign in (or create an account) and stay online for a minute so every note syncs.</li>
-          <li>Install the new app and sign in. Your notes appear.</li>
-          <li>Then uninstall the old app.</li>
-        </ol>
-      </div>
+      <section class="split">
+        <h2>Had the Android app before 0.3.0?</h2>
+        <div class="aside">
+          <p>The new app has a new name and installs next to the old one, so nothing is lost.</p>
+          <ol>
+            <li>In the old app, sign in (or create an account) and stay online for a minute so every note syncs.</li>
+            <li>Install the new app and sign in. Your notes appear.</li>
+            <li>Then uninstall the old app.</li>
+          </ol>
+        </div>
+      </section>
 
-      <h2>All versions</h2>
-      <div class="table-scroll">
+      <section class="split">
+        <h2 id="versions-title">All versions</h2>
         <table class="versions">
           <thead>
             <tr><th>Version</th><th>Released</th><th>Files</th></tr>
           </thead>
           <tbody id="versions">
-            <tr><td colspan="3"><a href="https://github.com/zain-curricular/win-notes/releases">See all releases on GitHub</a></td></tr>
+            <tr><td colspan="3"><a href="https://github.com/dev-captain007/win-notes/releases">See all releases on GitHub</a></td></tr>
           </tbody>
         </table>
-      </div>
+      </section>
 
-      <h2>Check a download</h2>
-      <p class="meta">
-        Each release lists every file's SHA-256 in <code>SHA256SUMS</code>. Compare it with <code>sha256sum &lt;file&gt;</code> on Linux,
-        <code>shasum -a 256 &lt;file&gt;</code> on Mac, or <code>Get-FileHash &lt;file&gt;</code> on Windows. With the
-        <a href="https://cli.github.com">GitHub CLI</a>, <code>gh attestation verify &lt;file&gt; --repo zain-curricular/win-notes</code>
-        proves the file was built by this project's release workflow.
-      </p>
-
-      <footer>Source code and release notes: <a href="https://github.com/zain-curricular/win-notes">github.com/zain-curricular/win-notes</a>.</footer>
+      <section class="split">
+        <h2>Check a download</h2>
+        <p class="aside">
+          Each release lists every file's SHA-256 in <code>SHA256SUMS</code>. Compare it with <code>sha256sum &lt;file&gt;</code> on Linux,
+          <code>shasum -a 256 &lt;file&gt;</code> on Mac, or <code>Get-FileHash &lt;file&gt;</code> on Windows. With the
+          <a href="https://cli.github.com">GitHub CLI</a>, <code>gh attestation verify &lt;file&gt; --repo dev-captain007/win-notes</code>
+          proves that a file from 0.3.5 or later was built by this project's release workflow.
+        </p>
+      </section>
     </main>
+
+    <footer><div class="wrap">Source code and release notes: <a href="https://github.com/dev-captain007/win-notes">github.com/dev-captain007/win-notes</a></div></footer>
 
     <script src="download.js"></script>
   </body>

@@ -25,4 +25,4 @@ Versions before 0.3.0 were signed with a key that is public, so the new app has 
 
 **Check a download**
 
-Every file is listed in `SHA256SUMS`. Compare with `sha256sum <file>` (Linux), `shasum -a 256 <file>` (Mac) or `Get-FileHash <file>` (Windows). With the GitHub CLI, `gh attestation verify <file> --repo zain-curricular/win-notes` proves it was built by this repository's release workflow.
+Every file is listed in `SHA256SUMS`. Compare with `sha256sum <file>` (Linux), `shasum -a 256 <file>` (Mac) or `Get-FileHash <file>` (Windows). With the GitHub CLI, `gh attestation verify <file> --repo dev-captain007/win-notes` proves it was built by this repository's release workflow.

@@ -1,8 +1,8 @@
 {
   "name": "win-notes",
-  "version": "0.3.3",
+  "version": "0.3.6",
   "description": "A macOS-style Notes app with realtime cloud sync",
-  "homepage": "https://github.com/zain-curricular/win-notes",
+  "homepage": "https://github.com/dev-captain007/win-notes",
   "desktopName": "win-notes.desktop",
   "main": "out/main/index.js",
   "scripts": {
@@ -52,6 +52,11 @@
     "vitest": "^5.0.3"
   },
   "productName": "Notes",
+  "overrides": {
+    "electron-updater": {
+      "semver": "7.8.6"
+    }
+  },
   "build": {
     "appId": "com.winnotes.app",
     "productName": "Notes",
@@ -61,7 +66,7 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "zain-curricular",
+        "owner": "dev-captain007",
         "repo": "win-notes"
       }
     ],
@@ -127,7 +132,7 @@
       "category": "Office",
       "synopsis": "Notes in the style of macOS, synced through your account",
       "syncDesktopName": true,
-      "maintainer": "zain-curricular <zaincurricular@gmail.com>"
+      "maintainer": "dev-captain007 <zaincurricular@gmail.com>"
     },
     "deb": {
       "depends": [

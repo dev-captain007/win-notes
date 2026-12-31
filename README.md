@@ -1,7 +1,7 @@
 # Notes
 
 A macOS Notes–style app for Windows, Mac, Linux and Android, with folders and instant cloud sync through Supabase.
-Downloads for every platform: https://zain-curricular.github.io/win-notes/ (or the repository's Releases page).
+Downloads for every platform: https://dev-captain007.github.io/win-notes/ (or the repository's Releases page).
 
 - Three-pane Notes layout: folders sidebar, date-grouped note list (or gallery), editor
 - Notes text styles and shortcuts: Title, Heading, Subheading, Body, Monostyled, bulleted/dashed/numbered lists, checklists, block quotes, tables, highlights, text alignment, collapsible headings
@@ -51,7 +51,7 @@ only) are committed, so a fresh clone builds a syncing app with no extra setup.
 **On the Mac** (needs Node.js 24 from nodejs.org and git):
 
 ```sh
-git clone https://github.com/zain-curricular/win-notes.git
+git clone https://github.com/dev-captain007/win-notes.git
 cd win-notes
 npm ci
 npm run dist:mac        # → release/Notes-<version>-universal.dmg (Apple silicon and Intel)
@@ -60,7 +60,7 @@ npm run dist:mac        # → release/Notes-<version>-universal.dmg (Apple silic
 Later updates: `git pull && npm ci && npm run dist:mac`.
 
 **Or let GitHub build it:** Actions → **Build apps** → **Run workflow**, then download the `.dmg` from the repository's
-**Releases** page (also: `gh release download -R zain-curricular/win-notes -p "*.dmg"`).
+**Releases** page (also: `gh release download -R dev-captain007/win-notes -p "*.dmg"`).
 
 **Install:** open the `.dmg`, drag **Notes** into Applications. The app is unsigned, so a downloaded copy is
 blocked the first time: run `xattr -cr /Applications/Notes.app` in Terminal, or try to open it once and click
@@ -138,7 +138,7 @@ iPhone needs a paid Apple Developer account (TestFlight or the App Store). No iO
 **Download page:** `site/` is a one-page download site that links the newest release for every platform and lists every
 published version with its files. Turn it on once in
 Settings → Pages → Source **GitHub Actions**, then run **Deploy download page** from the Actions tab. It is served at
-`https://zain-curricular.github.io/win-notes/` and redeploys when `site/` changes.
+`https://dev-captain007.github.io/win-notes/` and redeploys when `site/` changes.
 
 ## Shortcuts
 
